@@ -1,7 +1,8 @@
-// Vendespil 0.3.0 – gør spillet spilbart offline efter første besøg
-const CACHE = 'vendespil-0.3.0';
+// Vendespil 0.4.0 – gør spillet spilbart offline efter første besøg
+const CACHE = 'vendespil-0.4.0';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
+const MOTIVER = ['menu','dyr','frugt','trafik','hav','natur','mad','sport','eventyr','kryb','hjemme','farver','ansigter','toej','musik','vaerktoej'].map(n => './motiver/' + n + '.webp');
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.concat(MOTIVER)))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
   self.clients.claim();
